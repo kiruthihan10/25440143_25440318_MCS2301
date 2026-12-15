@@ -1,11 +1,6 @@
 (* MiniLang - variant d1 = 3, d2 = 8 *)
 (* d1 is odd, so ^ is left-associative. *)
-program
-    = lines_of_exprs;
-
-lines_of_exprs
-    = lines_of_exprs, expr
-    | expr;
+program = expr;
 
 expr
     = let_expr
