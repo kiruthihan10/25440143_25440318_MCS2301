@@ -14,6 +14,7 @@ variant needs one of them as a keyword, add it to VARIANT_KEYWORDS.
 
 import string
 from dataclasses import dataclass
+from typing import List, Set
 
 from .errors import ParseError
 
@@ -32,8 +33,9 @@ KEYWORDS = {
     "xor",
 }
 
+
 # Add 'xor' (variant 3/8) or 'max' (variant 2/7) here if you need it.
-VARIANT_KEYWORDS: set[str] = set()
+VARIANT_KEYWORDS: Set[str] = set()
 
 # Longest operators first, so '<=' is not read as '<' followed by '='.
 # Identifiers and numbers use ASCII only, the same as the Java kit.
@@ -54,8 +56,8 @@ class Token:
         return f"Token({self.kind}, {self.value!r}, {self.line}:{self.col})"
 
 
-def tokenize(source: str) -> list[Token]:
-    tokens: list[Token] = []
+def tokenize(source: str) -> List[Token]:
+    tokens: List[Token] = []
     i, line, col = 0, 1, 1
     # i is the index of letter on whole source string we are looking at
     # line is the number of line of the source we are looking at
