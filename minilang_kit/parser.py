@@ -6,7 +6,7 @@ grammar (grammar.ebnf), and rewrite left-recursive rules as loops
 (left-associative) or right recursion (right-associative).
 """
 
-from typing import Union
+from typing import List, Union
 
 from .ast_nodes import BinOp, Bool, Call, FunDef, If, Let, Node, Not, Num, Var
 from .errors import ParseError
@@ -14,7 +14,7 @@ from .lexer import Token, tokenize
 
 
 class Parser:
-    def __init__(self, tokens: list[Token]):
+    def __init__(self, tokens: List[Token]):
         self.tokens = tokens
         self.pos = 0
 
@@ -68,7 +68,7 @@ class Parser:
 
     def parse_expr(self) -> Node:
         """
-        check the first token to decide which kind of expression to parse.
+        Check the first token to decide which kind of expression to parse.
         The grammar is left-factored so that the first token of each alternative
         is unique. If the first token is not recognised, raise a parse error.
         """
@@ -190,10 +190,10 @@ class Parser:
     def parse_multiplicative_expr(self) -> Node:
         """
         Parse an expression with multiplicative operators, which are left-associative.
-            <power_expr> (('*' | '/') <power_expr>)*
+            <power_expr> (('*' | '/' | '%') <power_expr>)*
         """
         node = self.parse_power_expr()
-        while self.check("OP") and self.peek().value in ("*", "/"):
+        while self.check("OP") and self.peek().value in ("*", "/", "%"):
             op = self.advance().value
             node = BinOp(op, node, self.parse_power_expr())
         return node
