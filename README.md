@@ -61,6 +61,10 @@ Keys are `ast`, `check`, `static` and `dynamic`. For errors, the expected text o
 
 The runner prints PASS or FAIL for each expectation and writes every command and its actual output to `results.txt`, which you submit in your repository.
 
+## Scope evaluation
+
+Two original static-versus-dynamic scope examples and their AST, type, and environment evaluation are documented in [SCOPING_EVALUATION.md](SCOPING_EVALUATION.md). Their executable sources are [13_shadowed_parameter.ml](tests/public/13_shadowed_parameter.ml) and [14_caller_factor.ml](tests/public/14_caller_factor.ml).
+
 ## Variant notes
 
 Your group implements two extra constructs (A from d1, B from d2; see the assignment sheet). The lexer already produces the tokens for every variant (`%`, `<=`, `!=`, `,` and `-`). The words `xor` and `max` come out as `IDENT` tokens; add the one you need to `VARIANT_KEYWORDS` in `lexer.py` if you want it treated as a keyword. `Neg` and `Max` nodes are provided for variants 0/5 and 2/7; the other variants use `BinOp`.
