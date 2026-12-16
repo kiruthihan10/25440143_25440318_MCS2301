@@ -69,6 +69,10 @@ Two original static-versus-dynamic scope examples and their AST, type, and envir
 
 Your group implements two extra constructs (A from d1, B from d2; see the assignment sheet). The lexer already produces the tokens for every variant (`%`, `<=`, `!=`, `,` and `-`). The words `xor` and `max` come out as `IDENT` tokens; add the one you need to `VARIANT_KEYWORDS` in `lexer.py` if you want it treated as a keyword. `Neg` and `Max` nodes are provided for variants 0/5 and 2/7; the other variants use `BinOp`.
 
+## Appendix B: Big-Step Operational Semantics
+
+The runtime rules for let expressions, conditionals, function definitions and calls, including static and dynamic scope behavior, are documented in [APPENDIX_B.md](APPENDIX_B.md).
+
 ## Appendix C: Test Execution Evidence
 
 The exact commands and actual output are recorded in [APPENDIX_C.md](APPENDIX_C.md). The complete per-command test evidence is also written to [results.txt](results.txt).
